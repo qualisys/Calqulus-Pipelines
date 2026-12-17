@@ -333,6 +333,20 @@
 
 # Kinematics ---------------
 
+# A measurement named Pitching_Right* or Pitching_Left* says the throwing side: the other hand's speed is 0,
+# so the comparison below cannot pick it. These come first, as the first matching node is the one used.
+- parameter: Left_Hand_Vel_max
+  where:
+    name: Pitching_Right*
+  steps:
+    - import: [0]
+
+- parameter: Right_Hand_Vel_max
+  where:
+    name: Pitching_Left*
+  steps:
+    - import: [0]
+
 # find out which max hand linear velocity magnitude is higher
 - parameter: Left_Hand_Vel_max
   where: 
