@@ -106,13 +106,21 @@
     - eventMask: [$prev, MaxKneeHeight, Release]
     - import: $prev@1
 
+- event: Footstrike_prio2
+  where:
+    name: Pitching*
+  steps:
+    - if: exists(Footstrike_ML)
+      then: Footstrike_ML
+      else: Footstrike_kinematics
+
 - event: Footstrike
-  where: 
+  where:
     name: Pitching*
   steps:
     - if: exists(Footstrike_kinetics)
       then: Footstrike_kinetics
-      else: Footstrike_kinematics
+      else: Footstrike_prio2
 
 - event: SETUP
   where: 
